@@ -42,7 +42,8 @@ class UserModel extends Model
             $valid = true;
         }
 
-        if (! $valid) {
+        // Disabled accounts (user_status = 0) must not sign in, even with the right password.
+        if (! $valid || (int) $user['user_status'] !== 1) {
             return null;
         }
 

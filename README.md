@@ -97,6 +97,9 @@ php -r "echo password_hash('your-password', PASSWORD_DEFAULT), PHP_EOL;"
 - Secure headers and invalid-character filters enabled globally.
 - Login throttled to 5 attempts per minute per username + IP; session ID regenerated on login.
 - Authenticated pages are served with `Cache-Control: no-store`.
+- Accounts with `user_status = 0` cannot sign in, even with the right password.
+- Legacy MD5 password hashes are accepted once and upgraded to `password_hash()` on the spot.
+- `tests/database/UserModelTest.php` covers these rules on SQLite. CI runs PHPUnit and `composer audit`.
 
 ## 📁 Structure
 
